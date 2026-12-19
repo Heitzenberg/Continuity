@@ -1,24 +1,16 @@
-name: Java CI with Gradle
-
-on: [ push ]
-
+name: build
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Java
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 25
-          check-latest: true
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v5
-      - name: Build artifacts
-        run: ./gradlew build --stacktrace
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+      - run: chmod +x gradlew && ./gradlew build
+      - uses: actions/upload-artifact@v4
         with:
-          name: build-artifacts
-          path: build/libs/
+          name: continuity
+          path: build/libs/*.jar
